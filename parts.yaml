@@ -1,0 +1,49 @@
+parts:
+- id: steblo_1x
+  name: Steblo 1X
+  file: ./dxf\steblo_1x.dxf
+  material: S255 Oceľ
+  thickness: 1.0
+  finish: Surové
+  description: ''
+  tags: []
+- id: cvet_2_1x
+  name: Cvet 2 1X
+  file: ./dxf\cvet_2_1x.dxf
+  material: S235 Oceľ
+  thickness: 1.0
+  finish: Surové
+  description: ''
+  tags: []
+- id: cvet_1_1x
+  name: Cvet 1 1X
+  file: ./dxf\cvet_1_1x.dxf
+  material: S235 Oceľ
+  thickness: 1.0
+  finish: Surové
+  description: ''
+  tags: []
+- id: cvet_3_1x
+  name: Cvet 3 1X
+  file: ./dxf\cvet_3_1x.dxf
+  material: S235 Oceľ
+  thickness: 1.0
+  finish: Surové
+  description: ''
+  tags: []
+- id: cvet_4_1x
+  name: Cvet 4 1X
+  file: ./dxf\cvet_4_1x.dxf
+  material: S235 Oceľ
+  thickness: 1.0
+  finish: Surové
+  description: ''
+  tags: []
+- id: cvet_5_1x
+  name: Cvet 5 1X
+  file: ./dxf\cvet_5_1x.dxf
+  material: S235 Oceľ
+  thickness: 1.0
+  finish: Surové
+  description: ''
+  tags: []

@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+node_modules/
+gui/node_modules/
+gui/dist/
+.idea/workspace.xml
