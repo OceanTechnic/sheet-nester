@@ -3,11 +3,13 @@ from __future__ import annotations
 import shutil
 import threading
 import logging
+import time
 from json import dumps as json_dumps
 from pathlib import Path
 from uuid import uuid4
 
 import yaml
+from shapely.geometry import Polygon
 
 from .config import ARTIFACTS_DIR, DXF_DIR, LEGACY_PARTS_FILE
 from .database import remove_file_if_exists
@@ -348,21 +350,33 @@ def _run_job(job_id: str) -> None:
             sum(int(item["quantity"]) for item in items),
         )
         total_instances = sum(int(item["quantity"]) for item in items)
+        last_progress_write = {"current": -1, "percent": -1.0, "time": 0.0}
 
         def report_progress(message: str, current: int | None = None, total: int | None = None) -> None:
             resolved_total = total if total is not None else total_instances
             resolved_current = current if current is not None else 0
             progress_percent = round((resolved_current / resolved_total) * 100, 1) if resolved_total else 0.0
             logger.info("Job %s: %s", job_id, message)
-            update_job(
-                job_id,
-                {
-                    "message": message,
-                    "progress_percent": progress_percent,
-                    "progress_current": resolved_current,
-                    "progress_total": resolved_total,
-                },
+            now = time.monotonic()
+            should_persist = (
+                resolved_current != last_progress_write["current"]
+                or abs(progress_percent - float(last_progress_write["percent"])) >= 1.0
+                or now - float(last_progress_write["time"]) >= 0.75
+                or resolved_current >= resolved_total
             )
+            if should_persist:
+                update_job(
+                    job_id,
+                    {
+                        "message": message,
+                        "progress_percent": progress_percent,
+                        "progress_current": resolved_current,
+                        "progress_total": resolved_total,
+                    },
+                )
+                last_progress_write["current"] = resolved_current
+                last_progress_write["percent"] = progress_percent
+                last_progress_write["time"] = now
 
         placements = nest_parts(
             placement_inputs,
@@ -467,5 +481,6 @@ def _render_part_preview(
             self.width = width
             self.height = height
             self.part_name = label
+            self.polygon = Polygon(translated_loops[0])
 
     render_svg_preview(path, max(width + 20, 100), max(height + 20, 100), [PreviewPlacement()])

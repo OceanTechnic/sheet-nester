@@ -30,6 +30,7 @@ import {
     statusLabel,
     useAppState,
 } from './lib/app-context'
+import { CadPreview } from './components/cad-preview'
 
 function RootLayout() {
     return (
@@ -169,14 +170,12 @@ function DashboardPage() {
                     <Text size="sm" c="dimmed">Vizualny anchor</Text>
                     <Title order={3}>Aktivny nesting</Title>
                     <Paper withBorder radius="md" p="md" mt="md">
-                        <Box mih={230} style={{display: 'grid', placeItems: 'center'}}>
-                            {latestJob?.preview_url ? (
-                                <img src={latestJob.preview_url} alt="Preview jobu"
-                                     style={{width: '100%', maxHeight: 220, objectFit: 'contain'}}/>
-                            ) : (
-                                <Text c="dimmed">Preview sa zobrazi po dokonceni jobu.</Text>
-                            )}
-                        </Box>
+                        <CadPreview
+                            svgUrl={latestJob?.preview_url ?? null}
+                            dxfUrl={latestJob?.dxf_output_url ?? null}
+                            title="Preview jobu"
+                            minHeight={230}
+                        />
                     </Paper>
                 </Paper>
             </SimpleGrid>
@@ -314,14 +313,12 @@ function PartsPage() {
                     <Text size="sm" c="dimmed">Vybrany diel</Text>
                     <Title order={3}>{selectedPart?.name ?? 'Bez vyberu'}</Title>
                     <Paper withBorder radius="md" p="md" mt="md">
-                        <Box mih={260} style={{display: 'grid', placeItems: 'center'}}>
-                            {selectedPart?.svg_preview_url ? (
-                                <img src={selectedPart.svg_preview_url} alt={selectedPart.name}
-                                     style={{width: '100%', maxHeight: 240, objectFit: 'contain'}}/>
-                            ) : (
-                                <Text c="dimmed">Thumbnail nie je k dispozicii.</Text>
-                            )}
-                        </Box>
+                        <CadPreview
+                            svgUrl={selectedPart?.svg_preview_url ?? null}
+                            dxfUrl={selectedPart?.dxf_download_url ?? null}
+                            title={selectedPart?.name ?? 'Vybrany diel'}
+                            minHeight={260}
+                        />
                     </Paper>
                     {selectedPart ? (
                         <Stack gap={6} mt="md">
@@ -666,7 +663,7 @@ function JobsPage() {
                                     {selectedJob.message}
                                 </Text>
                                 <Text size="sm" mt="sm">
-                                    {selectedJob.progress_percent.toFixed(1)} % | {selectedJob.progress_current}/{selectedJob.progress_total} instancii
+                                    {selectedJob.progress_percent.toFixed(1)} % | {selectedJob.progress_current}/{selectedJob.progress_total} krokov
                                 </Text>
                             </Paper>
                         ) : null}
@@ -686,14 +683,12 @@ function JobsPage() {
                         </SimpleGrid>
 
                         <Paper withBorder radius="md" p="md">
-                            <Box mih={460} style={{display: 'grid', placeItems: 'center'}}>
-                                {selectedJob.preview_url ? (
-                                    <img src={selectedJob.preview_url} alt="Nahlad nestingu"
-                                         style={{width: '100%', maxHeight: 440, objectFit: 'contain'}}/>
-                                ) : (
-                                    <Text c="dimmed">Preview sa zobrazi po dokonceni vypoctu.</Text>
-                                )}
-                            </Box>
+                            <CadPreview
+                                svgUrl={selectedJob.preview_url}
+                                dxfUrl={selectedJob.dxf_output_url}
+                                title="Nahlad nestingu"
+                                minHeight={460}
+                            />
                         </Paper>
 
                         <Group justify="space-between">
@@ -724,7 +719,7 @@ function JobsPage() {
                                     {selectedJob.placements.map((placement) => (
                                         <Table.Tr key={`${placement.part_id}-${placement.instance_index}`}>
                                             <Table.Td>{placement.part_name} #{placement.instance_index}</Table.Td>
-                                            <Table.Td>{placement.rotation_deg}°</Table.Td>
+                                            <Table.Td>{placement.rotation_deg} deg</Table.Td>
                                             <Table.Td>{placement.x}</Table.Td>
                                             <Table.Td>{placement.y}</Table.Td>
                                             <Table.Td>{placement.area}</Table.Td>
