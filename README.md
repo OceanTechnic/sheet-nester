@@ -2,12 +2,14 @@
 
 > [!IMPORTANT]
 > Warning this project is experimental and not production-ready. It is a let's say a proof of concept for a semestral project and should not be used in real production environments without significant improvements and testing.
-> And to be completly honest, the code is a bit of a mess and not very well structured, but it works and that's what matters for a semestral project.
-> And for sure there are many edge cases and bugs in the nesting algorithm, but it was fun to implement and it does a decent job for simple cases.
-> Most of this code was written in typescript due to me being more comfortable with it, but I had to switch to python as the semestral project required it, so there are some parts that are a bit hacky and not very pythonic and AI was helping to rewrite it with me into a working state :P
+> And to be completely honest, the code is a bit of a mess and not very well-structured, but it works and that's what matters for a semestral project.
+> And for sure there are many edge cases and bugs in the nesting algorithm, but it was fun to implement, and it does a decent job for simple cases.
+> Most of this code was written in TypeScript due to me being more comfortable with it, but I had to switch to python as the semestral project required it, so there are some parts that are a bit hacky and not very pythonic and AI was helping to rewrite it with me into a working state :P
 
 Semestral project for sheet metal part management and automatic nesting of DXF parts onto a sheet.
 
+## Quick peek
+![img.png](img.png)
 
 ## What It Does
 
@@ -122,3 +124,15 @@ The current implementation uses practical school-scope geometric nesting:
 
 - On first startup, sample data from `parts.yaml` is imported into `SQLite`.
 - After import, the app works from the database and generated files in `data/`.
+
+## How to run
+- Make sure you have python and nodejs installed
+- Go to /gui folder run yarn install
+- Install python dependecies
+- Run python project
+- Run gui by running yarn dev
+
+## How to use
+- Please check video.mp4 for quick video tutorial
+
+![video.mp4](video.mp4)
